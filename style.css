@@ -1,0 +1,355 @@
+/* --- VARIABLES Y ESTILOS GLOBALES --- */
+:root {
+    --bg-color: #fdeff2;
+    --text-color: #5c4742;
+    --primary-color: #ffb6c1; /* Rosa pastel */
+    --secondary-color: #ffffff;
+    --accent-color: #ff8fab;
+    --shadow-color: rgba(92, 71, 66, 0.1);
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* --- CONTENEDORES Y PANTALLAS --- */
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    position: absolute;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.screen.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+/* Regla general para ocultar elementos */
+.hidden {
+    display: none !important; /* !important para asegurar que gane cualquier carrera */
+}
+
+/* --- ELEMENTOS COMUNES --- */
+.title {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.5s ease; /* Transición más suave para el escalado */
+    box-shadow: 0 4px 15px var(--shadow-color);
+    margin-top: 20px;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+/* --- PANTALLAS ESPECÍFICAS --- */
+
+/* 2. Ramo */
+.bouquet-container {
+    animation: bouquet-appear 2s ease-out forwards;
+}
+.bouquet-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    border: 5px solid var(--secondary-color);
+}
+.message {
+    margin-top: 25px;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0;
+    animation: fade-in 1s 1.5s ease-in forwards;
+}
+
+/* 3. Carta */
+.letter-content {
+    background: var(--secondary-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    width: 90%;
+    max-width: 500px;
+    max-height: 70vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+.letter-content p {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+#letter-continue-prompt {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    cursor: pointer;
+    animation: fade-in 1s ease;
+}
+
+/* 4. Pregunta */
+.question {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+}
+.buttons-container {
+    display: flex;
+    gap: 20px;
+    align-items: center; /* Alinea los botones verticalmente cuando cambian de tamaño */
+    margin-top: 20px;
+}
+
+/* Estilos para el feedback del "No" en la misma pantalla */
+.no-feedback-container {
+    margin-top: 30px;
+    transition: opacity 0.5s ease;
+}
+.no-feedback-container.hidden {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    margin-top: 0;
+}
+.no-feedback-container img {
+    width: 150px;
+    height: 150px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* 5. Camino del "No" */
+.no-path-content img {
+    width: 200px;
+    height: 200px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    animation: pop-in 0.5s ease;
+}
+.no-path-content p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    animation: fade-in 0.5s ease;
+}
+
+/* 6. Camino del "Sí" */
+#yes-path-screen {
+    background-color: var(--secondary-color);
+    transition: background-color 1s ease;
+}
+.final-message {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    animation: pop-in 1s ease;
+    z-index: 10;
+}
+.final-prompt-message {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+.final-tap-prompt {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-weight: 600;
+    animation: pop-in 1s 1s backwards;
+}
+#final-letter-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    width: 82%;
+    max-width: 450px;
+    height: 65vh; /* 🔥 Altura fija para evitar que crezca */
+    padding: 25px;
+    border-radius: 25px;
+    overflow-y: auto; /* Habilita el scroll si el contenido es muy largo */
+    scroll-behavior: smooth; /* Deslizamiento suave */
+    box-shadow: 0 10px 30px var(--shadow-color);
+    z-index: 20; /* Encima de pétalos y stickers */
+    box-sizing: border-box;
+}
+#final-letter-container p {
+    font-family: var(--font-body);
+    font-size: 0.95rem; /* Más pequeño para móvil */
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-wrap; /* Respeta los saltos de línea y espacios */
+    margin: 0;
+}
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-color);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+.close-button:hover {
+    opacity: 1;
+}
+.sticker {
+    position: fixed; /* Clave: Anclado a la ventana del navegador */
+    width: 80px; /* Un poco más pequeños */
+    height: 80px;
+    object-fit: cover; /* 'cover' puede ser mejor que 'contain' para que no queden bordes */
+    border-radius: 20px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    animation: float 6s ease-in-out infinite, pop-in 0.5s ease;
+    z-index: 10; /* Debajo de la carta */
+    pointer-events: none; /* No bloquean clics */
+}
+.top-left { top: 5%; left: 5%; animation-delay: 0s; }
+.top-right { top: 5%; right: 5%; animation-delay: -1s; }
+.bottom-left { bottom: 5%; left: 5%; animation-delay: -2s; }
+.bottom-right { bottom: 5%; right: 5%; animation-delay: -3s; }
+
+/* --- PARTÍCULAS --- */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Contenedor para los pétalos que caen */
+.petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2; /* Debajo de todo, excepto el fondo */
+}
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    animation: fall 10s linear infinite;
+}
+
+/* --- ANIMACIONES (Keyframes) --- */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bouquet-appear {
+    from { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pop-in {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -20px;
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+/* --- RESPONSIVE DESIGN (Mobile First) --- */
+
+/* Tablets y Escritorios Pequeños */
+@media (min-width: 768px) {
+    .title { font-size: 4.5rem; }
+    .question { font-size: 3.5rem; }
+    .final-message { font-size: 3rem; }
+    .letter-content { padding: 50px; }
+    .letter-content p { font-size: 1.5rem; }
+    .final-prompt-message { font-size: 2.5rem; }
+    #final-letter-container p { /* Mantenemos el tamaño grande para escritorio */
+        font-size: 1.4rem;
+    }
+    .bouquet-img { width: 250px; height: 250px; }
+    .no-path-content img { width: 280px; height: 280px; }
+    .no-feedback-container img { width: 200px; height: 200px; }
+    .sticker { width: 150px; height: 150px; }
+    .top-left { top: 10%; left: 10%; }
+    .top-right { top: 10%; right: 10%; }
+    .bottom-left { bottom: 10%; left: 10%; }
+    .bottom-right { bottom: 10%; right: 10%; }
+}
+
+/* Ajuste extra para móviles muy pequeños */
+@media (max-width: 600px) {
+    .sticker {
+        width: 65px;
+        height: 65px;
+    }
+}

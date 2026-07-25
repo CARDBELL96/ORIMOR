@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ori ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor para las partículas de fondo -->
+    <div id="particles-js"></div>
+
+    <main class="container">
+        <!-- 1. PANTALLA INICIAL -->
+        <section id="initial-screen" class="screen active">
+            <h1 class="title fade-in">Hola ❤️</h1>
+            <button id="continue-btn" class="button">Continuar</button>
+        </section>
+
+        <!-- 2. SECCIÓN DEL RAMO -->
+        <section id="bouquet-screen" class="screen hidden">
+            <div class="bouquet-container">
+                <img src="assets/img/figura1.jpg" alt="Ramo de flores" class="bouquet-img">
+            </div>
+            <p class="message">"Hay cosas que no se arreglan con un simple mensaje..."</p>
+        </section>
+
+        <!-- 3. CARTA -->
+        <section id="letter-screen" class="screen hidden">
+            <div class="letter-content">
+                <p id="letter-text"></p>
+            </div>
+            <p id="letter-continue-prompt" class="hidden">[ Toca para continuar ]</p>
+        </section>
+
+        <!-- 4. PREGUNTA FINAL -->
+        <section id="question-screen" class="screen hidden">
+            <h2 class="question">¿Me perdonas?</h2>
+            <div class="buttons-container">
+                <button id="yes-btn" class="button">❤️ Sí</button>
+                <button id="no-btn" class="button">💔 No</button>
+            </div>
+            <!-- Contenedor para el feedback del "No" -->
+            <div id="no-feedback" class="no-feedback-container hidden">
+                <img id="no-feedback-img" src="assets/img/figura1.jpg" alt="Gatito triste">
+                <p id="no-feedback-message"></p>
+            </div>
+        </section>
+
+        <!-- 5. CAMINO DEL "NO" -->
+        <section id="no-path-screen" class="screen hidden">
+            <div class="no-path-content">
+                <img id="no-path-img" src="assets/img/figura1.jpg" alt="Meme tierno">
+                <p id="no-path-message">¿Segura? 🥺</p>
+            </div>
+        </section>
+
+        <!-- 6. CAMINO DEL "SÍ" -->
+        <section id="yes-path-screen" class="screen hidden">
+            <div class="yes-path-content">
+                <!-- Mensaje inicial y prompt para tocar -->
+                <div id="yes-initial-prompt">
+                    <p class="final-prompt-message">Hay algo más que quiero decirte...</p>
+                    <button id="open-letter-btn" class="final-tap-prompt">[ Toca la pantalla ❤️ ]</button>
+                </div>
+                <!-- Contenedor para la carta progresiva -->
+                <div id="final-letter-container" class="hidden">
+                    <!-- El botón de cerrar se añade aquí -->
+                    <button id="close-letter-btn" class="close-button hidden">×</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Videos como stickers animados (fuera del section para evitar problemas de z-index) -->
+    <video src="assets/gifs/gif2.mp4" class="sticker top-left hidden" autoplay loop muted playsinline></video>
+    <video src="assets/gifs/gif3.mp4" class="sticker top-right hidden" autoplay loop muted playsinline></video>
+    <video src="assets/gifs/gif4.mp4" class="sticker bottom-left hidden" autoplay loop muted playsinline></video>
+    <video src="assets/gifs/gif1.mp4" class="sticker bottom-right hidden" autoplay loop muted playsinline></video>
+
+    <!-- Controles de Audio -->
+    <audio id="ambient-music" loop src="assets/music/in the pool.mp3"></audio>
+    <audio id="chayanne-music" src="assets/music/Un Siglo Sin Ti.mp3"></audio>
+    <audio id="final-music" src="assets/music/Die For You.mp3"></audio>
+
+    <!-- Librería para partículas -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
